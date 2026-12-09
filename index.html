@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Campus Lost & Found Portal - Production Master Edition</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      /* Authoritative Brand Kit Palette */
+      --brand-navy: #0B3C49;
+      --brand-teal: #1F7A8C;
+      --brand-amber: #F2A541;
+      --brand-emerald: #2E8B7A;
+      --brand-crimson: #C8414F;
+      --brand-slate: #5F6F7C;
+      --brand-sky: #8FB8C4;
+      
+      --bg: #F0F4F7;
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(31, 122, 140, 0.08) 0%, rgba(11, 60, 73, 0.03) 60%, #F0F4F7 100%);
+      --surface: #FFFFFF;
+      --surface-subtle: #EBF2F4;
+      --border: #C8D8DD;
+      --border-light: rgba(200, 216, 221, 0.5);
+      --ink: #111E25;
+      --muted: #5F6F7C;
+      
+      --radius-lg: 16px;
+      --radius: 12px;
+      --radius-sm: 8px;
+      
+      --shadow-sm: 0 2px 6px rgba(11, 60, 73, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(11, 60, 73, 0.08), 0 4px 12px -2px rgba(11, 60, 73, 0.04);
+      --shadow-lg: 0 16px 36px -6px rgba(11, 60, 73, 0.12), 0 8px 16px -4px rgba(11, 60, 73, 0.06);
+      
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      background-color: var(--bg); 
+      background-image: var(--bg-gradient);
+      color: var(--ink); 
+      font-family: var(--font); 
+      line-height: 1.5; 
+      padding-bottom: 50px; 
+      min-height: 100vh;
+    }
+
+    /* Top Demo Switcher Bar */
+    .demo-bar {
+      background: linear-gradient(90deg, var(--brand-navy) 0%, #154D5D 100%);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .demo-bar button {
+      background: rgba(255,255,255,0.15);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .demo-bar button:hover {
+      background: var(--brand-amber);
+      color: var(--brand-navy);
+      border-color: var(--brand-amber);
+    }
+
+    /* Top Navigation Shell */
+    header.nav-bar {
+      background-color: var(--brand-navy);
+      background-image: linear-gradient(135deg, #0B3C49 0%, #082D37 100%);
+      color: #FFFFFF;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    @media (max-width: 960px) {
+      .mobile-menu-btn { display: block; }
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--brand-amber) 0%, #E5962F 100%);
+      color: var(--brand-navy);
+      font-weight: 900;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 17px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(242, 165, 65, 0.3);
+    }
+    .brand-title h1 { font-size: 19px; font-weight: 800; color: #FFFFFF; line-height: 1.2; letter-spacing: -0.3px; }
+    .brand-title p { font-size: 11px; color: var(--brand-sky); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+    .role-badge {
+      font-size: 12px;
+      background: rgba(143, 184, 196, 0.15);
+      color: #FFFFFF;
+      border: 1px solid rgba(143, 184, 196, 0.4);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: all 0.2s;
+    }
+    .role-badge:hover { background: rgba(143, 184, 196, 0.25); border-color: var(--brand-sky); }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #FFFFFF;
+      font-size: 16px;
+      cursor: pointer;
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-1px); }
+    .notif-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 9px;
+      height: 9px;
+      background: var(--brand-amber);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--brand-amber);
+      display: none;
+    }
+    .notif-dot.active { display: block; }
+
+    /* App Shell Layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: calc(100vh - 70px);
+    }
+    @media (max-width: 960px) {
+      .app-shell { grid-template-columns: 1fr; }
+      aside.sidebar { 
+        display: none; 
+        position: fixed; 
+        top: 65px; 
+        left: 0; 
+        bottom: 0; 
+        width: 280px; 
+        z-index: 150; 
+        box-shadow: var(--shadow-lg); 
+      }
+      aside.sidebar.mobile-show { display: block; animation: slideInLeft 0.25s ease-out; }
+    }
+    @keyframes slideInLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+    /* Sidebar Navigation */
+    aside.sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      font-weight: 800;
+      margin: 20px 12px 10px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 4px;
+      position: relative;
+    }
+    .nav-item:hover { background: var(--surface-subtle); color: var(--brand-navy); transform: translateX(3px); }
+    .nav-item.active { 
+      background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-teal) 100%); 
+      color: #FFFFFF; 
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(31, 122, 140, 0.25);
+    }
+    .nav-item .badge-count {
+      margin-left: auto;
+      background: var(--brand-amber);
+      color: var(--brand-navy);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    /* Main View Container */
+    main.view-container {
+      padding: 28px 36px;
+      max-width: 1240px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Page Layout & Components */
+    .page-pane { display: none; }
+    .page-pane.active { display: block; animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .page-header h2 { font-size: 26px; font-weight: 900; color: var(--brand-navy); letter-spacing: -0.4px; }
+    .page-header p { font-size: 14px; color: var(--muted); }
+
+    /* Modern Attractive Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      transition: all 0.2s;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .btn-primary { background: linear-gradient(135deg, var(--brand-teal) 0%, #156271 100%); color: #FFFFFF; }
+    .btn-secondary { background: var(--surface-subtle); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { background: #E1ECEE; }
+    .btn-accent { background: linear-gradient(135deg, var(--brand-amber) 0%, #E5962F 100%); color: var(--brand-navy); font-weight: 800; }
+    .btn-danger { background: linear-gradient(135deg, var(--brand-crimson) 0%, #A93542 100%); color: #FFFFFF; }
+    .btn-sm { padding: 7px 14px; font-size: 12px; }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .status-lost { background: rgba(200, 65, 79, 0.12); color: var(--brand-crimson); border: 1px solid rgba(200, 65, 79, 0.3); }
+    .status-found { background: rgba(31, 122, 140, 0.12); color: var(--brand-teal); border: 1px solid rgba(31, 122, 140, 0.3); }
+    .status-pending { background: rgba(242, 165, 65, 0.15); color: #B37115; border: 1px solid rgba(242, 165, 65, 0.4); }
+    .status-claimed { background: rgba(46, 139, 122, 0.15); color: var(--brand-emerald); border: 1px solid rgba(46, 139, 122, 0.4); }
+    .status-returned { background: rgba(11, 60, 73, 0.12); color: var(--brand-navy); border: 1px solid rgba(11, 60, 73, 0.3); }
+
+    /* Form Inputs */
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-size: 13px; font-weight: 800; color: var(--brand-navy); margin-bottom: 6px; letter-spacing: -0.2px; }
+    .form-control {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+      transition: all 0.2s;
+    }
+    .form-control:focus { border-color: var(--brand-teal); box-shadow: 0 0 0 3px rgba(31, 122, 140, 0.15); }
+
+    /* Stat Cards with Gradient Glows */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.25s ease;
+    }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .stat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .stat-value { font-size: 28px; font-weight: 900; color: var(--brand-navy); line-height: 1; letter-spacing: -0.5px; }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px; }
+
+    /* Catalogue Grid & Cards */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      transition: all 0.25s ease;
+    }
+    .item-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .item-card-header {
+      padding: 18px;
+      border-bottom: 1px solid var(--surface-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-subtle) 100%);
+    }
+    .item-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--brand-teal);
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .item-card-body { padding: 18px; flex: 1; }
+    .item-card-title { font-size: 16px; font-weight: 800; color: var(--brand-navy); margin-bottom: 6px; line-height: 1.3; }
+    .item-meta { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; font-weight: 500; }
+    .item-meta span { display: flex; align-items: center; gap: 8px; }
+    .item-desc { font-size: 13px; color: var(--ink); line-clamp: 2; -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 16px; }
+    .item-card-footer { padding: 14px 18px; background: var(--surface-subtle); border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+
+    /* Photo Upload Box & Previews */
+    .photo-upload-box {
+      border: 2px dashed var(--brand-teal);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(31, 122, 140, 0.03);
+      transition: all 0.2s;
+    }
+    .photo-upload-box:hover { background: rgba(31, 122, 140, 0.08); }
+    .photo-preview-container {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .photo-preview-thumb {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+    .search-input-wrap { flex: 1; min-width: 240px; position: relative; }
+    .search-input-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .search-input-wrap input { padding-left: 40px; }
+
+    .chip-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+    }
+    .chip-filter.active { background: var(--brand-teal); color: #FFFFFF; border-color: var(--brand-teal); box-shadow: 0 4px 12px rgba(31, 122, 140, 0.3); }
+
+    /* Table Component */
+    .table-responsive { width: 100%; overflow-x: auto; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    table.data-table th {
+      background: var(--surface-subtle);
+      color: var(--brand-navy);
+      font-weight: 800;
+      padding: 14px 18px;
+      border-bottom: 2px solid var(--border);
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+    table.data-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--ink);
+    }
+    table.data-table tr:hover { background: rgba(31, 122, 140, 0.04); }
+
+    /* Notification Dropdown / Panel */
+    .notif-dropdown {
+      position: absolute;
+      top: 65px;
+      right: 28px;
+      width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      z-index: 101;
+      display: none;
+    }
+    .notif-dropdown.show { display: block; animation: slideUp 0.2s; }
+    .notif-header { padding: 16px 20px; border-bottom: 1px solid var(--border); font-weight: 800; display: flex; justify-content: space-between; align-items: center; color: var(--brand-navy); }
+    .notif-list { max-height: 320px; overflow-y: auto; }
+    .notif-item { padding: 14px 20px; border-bottom: 1px solid var(--surface-subtle); font-size: 13px; cursor: pointer; transition: background 0.2s; }
+    .notif-item.unread { background: rgba(242, 165, 65, 0.08); font-weight: 700; border-left: 3px solid var(--brand-amber); }
+    .notif-item:hover { background: var(--surface-subtle); }
+
+    /* Hero Section on Landing Pane */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-teal) 60%, var(--brand-emerald) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      right: -50px;
+      bottom: -50px;
+      width: 250px;
+      height: 250px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-banner h1 { font-size: 30px; font-weight: 900; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .hero-banner p { font-size: 15px; color: var(--brand-sky); max-width: 650px; margin-bottom: 24px; font-weight: 500; }
+
+    /* Feature Highlights Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.25s;
+    }
+    .feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .feature-card i { font-size: 26px; color: var(--brand-teal); margin-bottom: 12px; }
+    .feature-card h4 { font-size: 16px; color: var(--brand-navy); margin-bottom: 6px; font-weight: 800; }
+    .feature-card p { font-size: 13px; color: var(--muted); }
+
+    /* Modal Sheet */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 60, 73, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      display: none;
+    }
+    .modal-overlay.open { display: flex; animation: slideUp 0.25s; }
+    .modal-content {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .modal-header {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body { padding: 24px; max-height: 80vh; overflow-y: auto; }
+    .modal-footer { padding: 18px 24px; background: var(--surface-subtle); border-top: 1px solid var(--border-light); display: flex; justify-content: flex-end; gap: 12px; }
+
+    /* Timeline Component */
+    .timeline { position: relative; padding-left: 20px; margin: 18px 0; }
+    .timeline::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .timeline-item { position: relative; margin-bottom: 18px; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -19px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand-teal); border: 2px solid var(--surface);
+    }
+    .timeline-title { font-size: 14px; font-weight: 800; color: var(--brand-navy); }
+    .timeline-desc { font-size: 12px; color: var(--muted); }
+
+    /* Analytics Chart Bar Visualizer */
+    .chart-bar-container {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      height: 170px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .chart-bar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .chart-bar {
+      width: 100%;
+      max-width: 42px;
+      background: linear-gradient(180deg, var(--brand-teal) 0%, var(--brand-navy) 100%);
+      border-radius: 6px 6px 0 0;
+      transition: height 0.5s ease;
+      box-shadow: 0 4px 10px rgba(31, 122, 140, 0.2);
+    }
+    .chart-label { font-size: 11px; color: var(--muted); margin-top: 8px; text-align: center; font-weight: 700; }
+
+    .college-tag {
+      font-size: 11px;
+      background: rgba(11, 60, 73, 0.08);
+      color: var(--brand-navy);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    /* Duplicate Warning Alert Box */
+    .duplicate-alert {
+      background: rgba(242, 165, 65, 0.12);
+      border: 1px solid var(--brand-amber);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .duplicate-alert.show { display: block; animation: slideUp 0.2s; }
+
+    /* Empty Box */
+    .empty-box {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--muted);
+    }
+    .empty-box i { font-size: 48px; color: var(--border); margin-bottom: 14px; display: block; }
+
+    /* Code & Developer Hub Styles */
+    pre.code-block {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 18px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      overflow-x: auto;
+      max-height: 280px;
+      border: 1px solid var(--border);
+    }
+
+    /* Chat Interactive Container */
+    .chat-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(15, 23, 42, 0.03);
+      height: 320px;
+      overflow-y: auto;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-msg {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .chat-msg.agent { background: var(--surface-subtle); align-self: flex-start; border-left: 3px solid var(--brand-teal); }
+    .chat-msg.user { background: var(--brand-teal); color: #FFFFFF; align-self: flex-end; }
+  </style>
+</head>
+<body>
+
+  <!-- Quick Demo Switch Bar -->
+  <div class="demo-bar">
+    <span><i class="fa-solid fa-globe"></i> UNIVERSAL CAMPUS PORTAL: Open to Students & Staff from Any College / University:</span>
+    <button onclick="switchRole('student', 'Aarav Sharma', 'aarav.sharma@gla.ac.in', 'GLA University, Mathura')">Aarav (GLA University)</button>
+    <button onclick="switchRole('student', 'Maya Patel', 'maya.patel@du.ac.in', 'Delhi University')">Maya (Delhi University)</button>
+    <button onclick="switchRole('staff', 'Help-Desk Staff', 'staff.helpdesk@iitd.ac.in', 'IIT Delhi')">Staff (IIT Delhi)</button>
+    <button onclick="switchRole('admin', 'Portal Admin', 'admin.lostfound@universal.edu', 'Universal Campus Network')">Admin</button>
+    <button onclick="openAuthModal()" style="background: var(--brand-teal);"><i class="fa-solid fa-key"></i> Log In / Register (Any Email)</button>
+  </div>
+
+  <!-- Top Header Shell -->
+  <header class="nav-bar">
+    <div class="brand-logo" onclick="navigateTo('dashboard')">
+      <button class="mobile-menu-btn" onclick="toggleMobileSidebar(event)"><i class="fa-solid fa-bars"></i></button>
+      <div class="logo-badge">L&F</div>
+      <div class="brand-title">
+        <h1>Universal Campus Lost & Found</h1>
+        <p>Serving All Colleges & Universities</p>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <div class="role-badge" id="user-role-display" onclick="openAuthModal()" title="Click to Switch Account or Sign In">
+        <i class="fa-solid fa-graduation-cap"></i> Aarav Sharma (GLA University)
+      </div>
+
+      <button class="icon-btn" onclick="toggleNotifications()" title="Notifications">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-dot active" id="notif-dot"></span>
+      </button>
+
+      <!-- Dropdown -->
+      <div class="notif-dropdown" id="notif-dropdown">
+        <div class="notif-header">
+          <span>Notifications</span>
+          <button class="btn btn-sm btn-secondary" onclick="markAllNotifsRead()">Mark Read</button>
+        </div>
+        <div class="notif-list" id="notif-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Shell Layout -->
+  <div class="app-shell">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="nav-section-title">Main Portal</div>
+      <div class="nav-item active" onclick="navigateTo('dashboard')" id="nav-dashboard">
+        <i class="fa-solid fa-chart-line"></i> Overview & Stats
+      </div>
+      <div class="nav-item" onclick="navigateTo('browse')" id="nav-browse">
+        <i class="fa-solid fa-magnifying-glass"></i> Browse Catalog
+      </div>
+      <div class="nav-item" onclick="navigateTo('report')" id="nav-report">
+        <i class="fa-solid fa-circle-plus"></i> Report Item
+      </div>
+
+      <div class="nav-section-title">My Activity</div>
+      <div class="nav-item" onclick="navigateTo('claims')" id="nav-claims">
+        <i class="fa-solid fa-hand-holding-hand"></i> My Claims
+        <span class="badge-count" id="my-claims-count">1</span>
+      </div>
+      <div class="nav-item" onclick="navigateTo('my-reports')" id="nav-my-reports">
+        <i class="fa-solid fa-box-archive"></i> My Reports
+      </div>
+
+      <div class="nav-section-title">Smart Engines & Analytics</div>
+      <div class="nav-item" onclick="navigateTo('ai-matching')" id="nav-ai-matching">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> AI Match Engine
+      </div>
+      <div class="nav-item" onclick="navigateTo('analytics')" id="nav-analytics">
+        <i class="fa-solid fa-chart-pie"></i> Campus Recovery Insights
+      </div>
+      <div class="nav-item" onclick="navigateTo('academic-hub')" id="nav-academic-hub">
+        <i class="fa-solid fa-graduation-cap"></i> Academic & Career Hub
+      </div>
+
+      <div class="nav-section-title">Management & Backend</div>
+      <div class="nav-item" onclick="navigateTo('verification')" id="nav-verification">
+        <i class="fa-solid fa-shield-halved"></i> Verification Queue
+        <span class="badge-count" id="pending-queue-count">2</span>
+      </div>
+      <div class="nav-item" onclick="navigateTo('admin')" id="nav-admin">
+        <i class="fa-solid fa-sliders"></i> Admin Console
+      </div>
+      <div class="nav-item" onclick="navigateTo('backend-code')" id="nav-backend-code">
+        <i class="fa-solid fa-code"></i> Flask Backend Code
+      </div>
+    </aside>
+
+    <!-- Main Content Panes -->
+    <main class="view-container">
+
+      <!-- 1. DASHBOARD OVERVIEW PANE -->
+      <div id="pane-dashboard" class="page-pane active">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+          <div>
+            <h1>Lost something on any campus?<br>Let's get it back to you.</h1>
+            <p>One unified network for students, staff, library desks, and security offices across all colleges and universities to report, match, and return belongings safely.</p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button class="btn btn-accent" onclick="navigateTo('report', 'lost')"><i class="fa-solid fa-magnifying-glass"></i> Find My Item</button>
+              <button class="btn btn-secondary" style="background: rgba(255,255,255,0.2); color: #FFF; border: 1px solid rgba(255,255,255,0.3);" onclick="navigateTo('report', 'found')"><i class="fa-solid fa-hand-holding-heart"></i> I Found Something</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(200, 65, 79, 0.12); color: var(--brand-crimson);">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-lost-count">4</div>
+              <div class="stat-label">Active Lost</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(31, 122, 140, 0.12); color: var(--brand-teal);">
+              <i class="fa-solid fa-box"></i>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-found-count">5</div>
+              <div class="stat-label">Held Found</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(242, 165, 65, 0.15); color: #B37115;">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-pending-count">2</div>
+              <div class="stat-label">Pending Verification</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(11, 60, 73, 0.12); color: var(--brand-navy);">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-returned-count">12</div>
+              <div class="stat-label">Returned Items</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Platform Features Grid (PRD Specs) -->
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h4>Smart Match Suggestions</h4>
+            <p>Automated score calculator surfaces likely matches by name, category, and date proximity across colleges.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fa-solid fa-pen-ruler"></i>
+            <h4>Library Stationery Filter</h4>
+            <p>Pens, calculators, and geometry boxes left in campus libraries are one click away.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fa-solid fa-user-shield"></i>
+            <h4>Ownership Verification</h4>
+            <p>Finders record hidden details; claimants must describe proof before handover.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fa-solid fa-key"></i>
+            <h4>One-Time Handover Code</h4>
+            <p>Verification pickup codes ensure emails and phone numbers stay 100% private.</p>
+          </div>
+        </div>
+
+        <!-- Recent Activity Cards Grid -->
+        <div class="card">
+          <h3 style="font-size: 16px; color: var(--brand-navy); margin-bottom: 16px; font-weight: 800;">Recent Campus Reports & Recommendations</h3>
+          <div class="items-grid" id="recent-items-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 2. BROWSE & SEARCH CATALOGUE PANE -->
+      <div id="pane-browse" class="page-pane">
+        <div class="page-header">
+          <div>
+            <h2>Search Belongings Across Campuses</h2>
+            <p>Filter by name, college/university, stationery quick-chip, category, date, or location.</p>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="form-control" id="search-query" placeholder="Type keyword (e.g. 'Dell', 'Pen', 'GLA University')..." oninput="debounceSearch()">
+          </div>
+
+          <select class="form-control" style="width: auto;" id="filter-college" onchange="renderCatalogue()">
+            <option value="all">All Colleges / Universities</option>
+            <option value="GLA University, Mathura">GLA University, Mathura</option>
+            <option value="Delhi University">Delhi University</option>
+            <option value="IIT Delhi">IIT Delhi</option>
+            <option value="LPU">LPU</option>
+          </select>
+
+          <select class="form-control" style="width: auto;" id="filter-type" onchange="renderCatalogue()">
+            <option value="all">All Types (Lost & Found)</option>
+            <option value="lost">Lost Only</option>
+            <option value="found">Found Only</option>
+          </select>
+
+          <select class="form-control" style="width: auto;" id="filter-category" onchange="renderCatalogue()">
+            <option value="all">All Categories</option>
+            <option value="Stationery">Stationery</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Cards & ID">Cards & ID</option>
+            <option value="Bags & Wallets">Bags & Wallets</option>
+            <option value="Keys">Keys</option>
+            <option value="Books">Books</option>
+          </select>
+
+          <select class="form-control" style="width: auto;" id="filter-location" onchange="renderCatalogue()">
+            <option value="all">All Locations</option>
+            <option value="Main Library">Main Library</option>
+            <option value="CS Block">CS Block</option>
+            <option value="Canteen">Canteen</option>
+            <option value="Hostel 3">Hostel 3</option>
+            <option value="Student Activity Center">Student Activity Center</option>
+          </select>
+
+          <!-- Stationery Quick Filter Chip (FR-08) -->
+          <div class="chip-filter" id="stationery-chip" onclick="toggleStationeryFilter()">
+            <i class="fa-solid fa-pen-ruler"></i> Library Stationery Quick Filter
+          </div>
+        </div>
+
+        <!-- Catalogue Grid -->
+        <div class="items-grid" id="catalogue-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+
+      <!-- 3. REPORT LOST / FOUND ITEM PANE -->
+      <div id="pane-report" class="page-pane">
+        <div class="page-header">
+          <div>
+            <h2>Report Belonging</h2>
+            <p>Report a lost item or log an item found on any campus.</p>
+          </div>
+        </div>
+
+        <div class="card" style="max-width: 720px;">
+          <!-- Type selector -->
+          <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+            <button class="btn btn-primary" style="flex:1;" id="report-btn-lost" onclick="setReportKind('lost')">
+              <i class="fa-solid fa-circle-question"></i> Report Lost Item
+            </button>
+            <button class="btn btn-secondary" style="flex:1;" id="report-btn-found" onclick="setReportKind('found')">
+              <i class="fa-solid fa-hand-holding-heart"></i> Report Found Item
+            </button>
+          </div>
+
+          <!-- Duplicate Warning Alert Box (FR-04) -->
+          <div class="duplicate-alert" id="duplicate-warning">
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <i class="fa-solid fa-triangle-exclamation" style="font-size: 20px; color: #B37115;"></i>
+              <div>
+                <strong>Duplicate Warning:</strong> A similar report (<span id="dup-title"></span>) already exists for this category/location!
+              </div>
+            </div>
+          </div>
+
+          <form id="report-form" onsubmit="handleReportSubmit(event)">
+            <div class="form-group">
+              <label class="form-label">Item Title / Name *</label>
+              <input type="text" class="form-control" id="rep-title" required placeholder="e.g. Black Dell Laptop Bag with sticker" onkeyup="checkDuplicateReport()">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">College / University Name *</label>
+              <input type="text" class="form-control" id="rep-college" required placeholder="e.g. GLA University, Mathura or Delhi University">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="form-group">
+                <label class="form-label">Category *</label>
+                <select class="form-control" id="rep-category" required onchange="checkDuplicateReport()">
+                  <option value="Bags & Wallets">Bags & Wallets</option>
+                  <option value="Stationery">Stationery</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Cards & ID">Cards & ID</option>
+                  <option value="Keys">Keys</option>
+                  <option value="Books">Books</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Campus Location *</label>
+                <select class="form-control" id="rep-location" required onchange="checkDuplicateReport()">
+                  <option value="CS Block">CS Block</option>
+                  <option value="Main Library">Main Library</option>
+                  <option value="Canteen">Canteen</option>
+                  <option value="Hostel 3">Hostel 3</option>
+                  <option value="Student Activity Center">Student Activity Center</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="form-group">
+                <label class="form-label">Date Lost / Found *</label>
+                <input type="date" class="form-control" id="rep-date" required>
+              </div>
+
+              <div class="form-group" id="holding-point-group" style="display: none;">
+                <label class="form-label">Holding Desk / Location</label>
+                <input type="text" class="form-control" id="rep-holding" placeholder="e.g. Main Library Desk (Staff Only)">
+              </div>
+            </div>
+
+            <!-- Optional Reward Offer -->
+            <div class="form-group" id="reward-offer-group">
+              <label class="form-label">Optional Token of Thanks / Reward Offer</label>
+              <input type="text" class="form-control" id="rep-reward" placeholder="e.g. Free Coffee Coupon or Thank-You Note">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Detailed Description *</label>
+              <textarea class="form-control" id="rep-desc" rows="3" required placeholder="Describe appearance, color, brand, distinct marks..."></textarea>
+            </div>
+
+            <!-- Real File Upload Input & Thumbnails (FR-03, Fix #5) -->
+            <div class="form-group">
+              <label class="form-label">Attach Photos (Up to 3 photos)</label>
+              <input type="file" id="photo-file-input" accept="image/*" multiple style="display: none;" onchange="handlePhotoUploadSelect(event)">
+              <div class="photo-upload-box" onclick="document.getElementById('photo-file-input').click()">
+                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 24px; color: var(--brand-teal);"></i>
+                <p style="font-size: 13px; font-weight: 600; margin-top: 4px;" id="upload-status-text">Click to choose photos from device...</p>
+                <span style="font-size: 11px; color: var(--muted);">Supports JPG, PNG (Max 2MB per photo)</span>
+              </div>
+              <div class="photo-preview-container" id="photo-preview-box"></div>
+            </div>
+
+            <!-- Hidden detail for found items (FR-03 & Privacy Rule) -->
+            <div class="form-group" id="hidden-detail-group" style="display: none; background: rgba(31, 122, 140, 0.05); padding: 14px; border-radius: 8px; border: 1px dashed var(--brand-teal);">
+              <label class="form-label" style="color: var(--brand-teal);">
+                <i class="fa-solid fa-user-shield"></i> Hidden Verification Detail (Help-Desk Staff Only)
+              </label>
+              <input type="text" class="form-control" id="rep-hidden" placeholder="e.g. Name written inside bag compartment, or key pattern">
+              <p style="font-size: 11px; color: var(--muted); margin-top: 4px;">This key detail is kept private. Claimants must answer this to prove ownership.</p>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+              <button type="button" class="btn btn-secondary" onclick="navigateTo('dashboard')">Cancel</button>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Submit Report</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+
+      <!-- 4. MY CLAIMS TRACKING PANE -->
+      <div id="pane-claims" class="page-pane">
+        <div class="page-header">
+          <div>
+            <h2>My Ownership Claims</h2>
+            <p>Track claim verifications, approval notes, and handover pickup codes.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item Title</th>
+                  <th>College</th>
+                  <th>Claim Date</th>
+                  <th>Proof Provided</th>
+                  <th>Status</th>
+                  <th>Action / Code</th>
+                </tr>
+              </thead>
+              <tbody id="my-claims-tbody">
+                <!-- JS populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 5. MY REPORTS PANE -->
+      <div id="pane-my-reports" class="page-pane">
+        <div class="page-header">
+          <div>
+            <h2>My Reported Items</h2>
+            <p>Manage your active lost & found listings across campuses.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item Title</th>
+                  <th>College</th>
+                  <th>Type</th>
+                  <th>Date</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Options</th>
+                </tr>
+              </thead>
+              <tbody id="my-reports-tbody">
+                <!-- JS populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 6. AI MATCH ENGINE VISUALIZER PANE -->
+      <div id="pane-ai-matching" class="page-pane">
+        <div class="page-header">
+          <div>
+            <h2>AI Smart Match Engine</h2>
+            <p>Rule-assisted similarity matching lost vs. found items by category, location, title keywords, and date proximity (<= 3 days).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="background: rgba(31, 122, 140, 0.08); border-left: 4px solid var(--brand-teal); padding: 14px; margin-bottom: 20px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <strong>Rule Matching Schema:</strong> Category Match (+35%), Location Match (+25%), Title Words (+25%), Date Proximity <= 3 days (+15%).
+            </div>
+            <div>
+              <span style="font-size: 12px; font-weight: 700; color: var(--brand-teal);">Match Confidence Threshold: 50%+</span>
+            </div>
+          </div>
+
+          <div id="ai-matches-list">
+            <!-- JS populated -->
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 7. CAMPUS RECOVERY INSIGHTS & ANALYTICS PANE -->
+      <div id="pane-analytics" class="page-pane">
+        <div class="page-header">
+          <div>
+            <h2>Campus Recovery Insights & Dynamic Analytics</h2>
+            <p>Computed directly from active report records.</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="card">
+            <h3 style="font-size: 15px; color: var(--brand-navy); margin-bottom: 14px;"><i class="fa-solid fa-chart-simple"></i> Items Reported by Category</h3>
+            <div class="chart-bar-container" id="dynamic-category-chart">
+              <!-- Rendered dynamically by JS -->
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 15px; color: var(--brand-navy); margin-bottom: 14px;"><i class="fa-solid fa-location-crosshairs"></i> Top Campus Loss Hotspots</h3>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;" id="dynamic-hotspots-container">
+              <!-- Rendered dynamically by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 8. ACADEMIC & CAREER HUB (INTERACTIVE LIVE AGENTS) -->
+      <div id="pane-academic-hub" class="page-pane">
+        <div class="page-header">
+          <div>
+            <h2>Academic & Career AI Hub</h2>
+            <p>Interactive AI Agent Sessions for Java programming education and role-based mock interview coaching.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Java Tutor Session Box -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="font-size: 18px; font-weight: 800; color: var(--brand-navy);"><i class="fa-solid fa-mug-hot" style="color: var(--brand-amber);"></i> Concise Java Tutor AI Simulator</h3>
+            <span class="status-badge status-claimed">Strict < 80 words</span>
+          </div>
+          <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">Practice Java syntax interactively (Arrays, Loops, Classes).</p>
+          
+          <div class="chat-box" id="java-tutor-chat-box">
+            <div class="chat-msg agent">
+              <strong>Java Tutor AI:</strong> Welcome! Let's practice <strong>Java Arrays</strong>. Look at this code:<br>
+              <code>int[] numbers = {10, 20, 30, 40, 50};</code><br>
+              What index would you pass to get element <code>10</code>?
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <input type="text" class="form-control" id="java-chat-input" placeholder="Type your Java answer (e.g. 0 or numbers[0])..." onkeydown="if(event.key==='Enter') sendJavaTutorMessage()">
+            <button class="btn btn-primary" onclick="sendJavaTutorMessage()"><i class="fa-solid fa-paper-plane"></i> Send</button>
+          </div>
+        </div>
+
+        <!-- Interactive AI Interview Coach Session Box -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="font-size: 18px; font-weight: 800; color: var(--brand-navy);"><i class="fa-solid fa-user-tie" style="color: var(--brand-teal);"></i> AI Mock Interview Evaluator</h3>
+            <span class="status-badge status-found">Rubric Score 0-5</span>
+          </div>
+          <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">Mock technical interview evaluator.</p>
+          
+          <div class="chat-box" id="interview-coach-chat-box">
+            <div class="chat-msg agent">
+              <strong>Interview Coach AI:</strong> Welcome to your AI/ML Engineer mock interview.<br>
+              <strong>Question 1:</strong> How do you evaluate a RAG pipeline's retrieval precision vs generation hallucination?
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <input type="text" class="form-control" id="coach-chat-input" placeholder="Type your interview answer..." onkeydown="if(event.key==='Enter') sendInterviewCoachMessage()">
+            <button class="btn btn-accent" onclick="sendInterviewCoachMessage()"><i class="fa-solid fa-check-double"></i> Submit Answer</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 9. STAFF VERIFICATION QUEUE PANE -->
+      <div id="pane-verification" class="page-pane">
+        <div class="page-header">
+          <div>
+            <h2>Staff Verification & Handover Queue</h2>
+            <p>Help-desk staff panel to compare proof answers against hidden details, approve claims, and issue handover codes.</p>
+          </div>
+        </div>
+
+        <div class="card" id="staff-queue-card">
+          <h3 style="font-size: 16px; color: var(--brand-navy); margin-bottom: 16px;">Pending Ownership Claims</h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Claimant</th>
+                  <th>Hidden Detail (Staff Only)</th>
+                  <th>Claimant Proof Answer</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="staff-queue-tbody">
+                <!-- JS populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 16px; color: var(--brand-navy); margin-bottom: 12px;">Process Pickup Handover</h3>
+          <div style="display: flex; gap: 12px; max-width: 500px;">
+            <input type="text" class="form-control" id="handover-code-input" placeholder="Enter student's 6-digit Handover Code...">
+            <button class="btn btn-primary" onclick="verifyHandoverCode()"><i class="fa-solid fa-key"></i> Verify & Hand Over</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 10. ADMIN CONSOLE PANE -->
+      <div id="pane-admin" class="page-pane">
+        <div class="page-header">
+          <div>
+            <h2>Admin Console & Audit Log</h2>
+            <p>Manage portal users across all registered colleges, audit events, system statistics, and moderation.</p>
+          </div>
+        </div>
+
+        <div class="card" id="admin-users-card">
+          <h3 style="font-size: 16px; color: var(--brand-navy); margin-bottom: 16px;">Registered Portal Users (Multi-College)</h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>College / Institution</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody">
+                <!-- JS populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 16px; color: var(--brand-navy); margin-bottom: 16px;">System Audit Log</h3>
+          <div style="font-family: var(--font-mono); font-size: 12px; background: var(--surface-subtle); padding: 14px; border-radius: 8px; max-height: 200px; overflow-y: auto;" id="audit-log-container">
+            <!-- JS populated -->
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 11. FLASK BACKEND CODE & DEPLOYMENT HUB PANE -->
+      <div id="pane-backend-code" class="page-pane">
+        <div class="page-header">
+          <div>
+            <h2>Python Flask Backend Source Code & Deployment Guide</h2>
+            <p>Complete backend source files, SQLAlchemy models, REST API routes, requirements.txt, and setup commands to run locally on Windows/Linux.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 16px; color: var(--brand-navy); margin-bottom: 12px;"><i class="fa-solid fa-cubes"></i> 1. requirements.txt</h3>
+          <pre class="code-block">Flask==3.0.0
+Flask-SQLAlchemy==3.1.1
+Flask-Cors==4.0.0
+Werkzeug==3.0.1
+python-dotenv==1.0.0</pre>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 16px; color: var(--brand-navy); margin-bottom: 12px;"><i class="fa-solid fa-file-code"></i> 2. app.py (Main Application File)</h3>
+          <pre class="code-block">from flask import Flask, request, jsonify, send_from_directory
+from flask_sqlalchemy import SQLAlchemy
+from flask_cors import CORS
+from werkzeug.security import generate_password_hash, check_password_hash
+from datetime import datetime, date
+import secrets, os
+
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///campusfind.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['SECRET_KEY'] = 'production-secret-key-campus-portal'
+db = SQLAlchemy(app)
+CORS(app)
+
+# Database Models
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(160), unique=True, nullable=False)
+    college = db.Column(db.String(140), default='Universal Campus')
+    password = db.Column(db.String(255), nullable=False)
+    role = db.Column(db.String(20), default='student')
+
+class Item(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(140), nullable=False)
+    kind = db.Column(db.String(10), nullable=False) # 'lost' or 'found'
+    college = db.Column(db.String(140), default='Universal Campus')
+    category = db.Column(db.String(80), nullable=False)
+    location = db.Column(db.String(120), nullable=False)
+    item_date = db.Column(db.String(20), nullable=False)
+    description = db.Column(db.Text, nullable=False)
+    hidden_detail = db.Column(db.Text, default='')
+    status = db.Column(db.String(30), default='Active')
+
+class Claim(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    item_id = db.Column(db.Integer, db.ForeignKey('item.id'), nullable=False)
+    claimant_name = db.Column(db.String(100), nullable=False)
+    proof_answer = db.Column(db.Text, nullable=False)
+    status = db.Column(db.String(30), default='Pending Verification')
+    pickup_code = db.Column(db.String(10), default='')
+
+# REST Endpoints
+@app.route('/api/items', methods=['GET'])
+def get_items():
+    items = Item.query.all()
+    return jsonify([{'id': i.id, 'title': i.title, 'kind': i.kind, 'college': i.college, 'category': i.category, 'location': i.location, 'date': i.item_date, 'status': i.status} for i in items])
+
+@app.route('/api/items', methods=['POST'])
+def create_item():
+    data = request.json
+    new_item = Item(title=data['title'], kind=data['kind'], college=data.get('college','Universal Campus'), category=data['category'], location=data['location'], item_date=data['date'], description=data['description'], hidden_detail=data.get('hiddenDetail',''))
+    db.session.add(new_item)
+    db.session.commit()
+    return jsonify({'message': 'Item created successfully', 'id': new_item.id}), 201
+
+if __name__ == '__main__':
+    with app.app_context():
+        db.create_all()
+    app.run(debug=True, port=5000)</pre>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 16px; color: var(--brand-navy); margin-bottom: 12px;"><i class="fa-solid fa-terminal"></i> 3. Quick Setup & Execution (Windows / Linux)</h3>
+          <pre class="code-block"># Clone repository & navigate
+cd campus-lost-found
+
+# Create virtual environment
+python -m venv venv
+# On Windows:
+venv\Scripts\activate
+# On Linux/Mac:
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run Flask backend server
+python app.py</pre>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- AUTHENTICATION & LOGIN MODAL -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-content" style="max-width: 520px;">
+      <div style="display: flex; background: var(--surface-subtle); border-bottom: 1px solid var(--border);">
+        <button class="auth-tab-btn active" id="auth-tab-login" onclick="switchAuthTab('login')"><i class="fa-solid fa-right-to-bracket"></i> Campus Log In</button>
+        <button class="auth-tab-btn" id="auth-tab-register" onclick="switchAuthTab('register')"><i class="fa-solid fa-user-plus"></i> Register (Any College)</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Log In Form -->
+        <div id="auth-form-login">
+          <div class="form-group">
+            <label class="form-label">User Role *</label>
+            <select class="form-control" id="login-role">
+              <option value="student">Student / Student Representative</option>
+              <option value="staff">Campus Help-Desk Staff</option>
+              <option value="admin">Portal Administrator</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address (Any Email Allowed) *</label>
+            <input type="email" class="form-control" id="login-email" placeholder="e.g. aarav.sharma@gla.ac.in or student@gmail.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input type="password" class="form-control" id="login-password" placeholder="Enter password...">
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="handleLoginSubmit()"><i class="fa-solid fa-lock"></i> Sign In to Universal Portal</button>
+
+          <div style="margin-top: 16px; font-size: 12px; color: var(--muted); text-align: center;">
+            <strong>Quick Demo Accounts (Multiple Campuses):</strong><br>
+            <div style="display: flex; gap: 6px; justify-content: center; margin-top: 6px; flex-wrap: wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="fillAuthDemo('student', 'aarav.sharma@gla.ac.in', 'GLA University, Mathura')">Aarav (GLA Univ)</button>
+              <button class="btn btn-sm btn-secondary" onclick="fillAuthDemo('student', 'maya.patel@du.ac.in', 'Delhi University')">Maya (DU)</button>
+              <button class="btn btn-sm btn-secondary" onclick="fillAuthDemo('staff', 'staff.helpdesk@iitd.ac.in', 'IIT Delhi')">Staff (IITD)</button>
+              <button class="btn btn-sm btn-secondary" onclick="fillAuthDemo('admin', 'admin.lostfound@universal.edu', 'Universal Network')">Admin</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="auth-form-register" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-control" id="reg-name" placeholder="e.g. Rahul Verma">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">College / University Name *</label>
+            <input type="text" class="form-control" id="reg-college" placeholder="e.g. GLA University, Mathura or IIT Delhi">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address (Any Email) *</label>
+            <input type="email" class="form-control" id="reg-email" placeholder="you@gla.ac.in or you@gmail.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Department / Major</label>
+            <input type="text" class="form-control" id="reg-dept" placeholder="e.g. B.Tech Computer Science">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password (Min 6 chars) *</label>
+            <input type="password" class="form-control" id="reg-password" placeholder="Choose a password...">
+          </div>
+
+          <button class="btn btn-accent" style="width: 100%; margin-top: 10px;" onclick="handleRegisterSubmit()"><i class="fa-solid fa-user-check"></i> Register Account</button>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="background: var(--surface-subtle);">
+        <button class="btn btn-secondary" onclick="closeAuthModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FOR ITEM DETAILS & CLAIM SUBMISSION -->
+  <div class="modal-overlay" id="item-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-item-title">Item Details</h3>
+        <button class="icon-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modal-item-body">
+        <!-- JS populated -->
+      </div>
+      <div class="modal-footer" id="modal-item-footer">
+        <!-- JS populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE RECEIPT MODAL -->
+  <div class="modal-overlay" id="receipt-modal">
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-receipt"></i> Official Handover Receipt</h3>
+        <button class="icon-btn" onclick="closeReceiptModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="receipt-modal-body">
+        <!-- JS populated -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Slip</button>
+        <button class="btn btn-secondary" onclick="closeReceiptModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // LocalStorage Persistent State Layer (Fix #3)
+    function loadStorage(key, defaultData) {
+      try {
+        const stored = localStorage.getItem('campus_l_and_f_' + key);
+        return stored ? JSON.parse(stored) : defaultData;
+      } catch (e) {
+        return defaultData;
+      }
+    }
+
+    function saveStorage(key, data) {
+      try {
+        localStorage.setItem('campus_l_and_f_' + key, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    // Default Seed Dataset
+    const seedItems = [
+      {
+        id: 1,
+        kind: 'found',
+        title: 'Black Dell Laptop Bag',
+        college: 'GLA University, Mathura',
+        category: 'Bags & Wallets',
+        location: 'CS Block',
+        date: '2026-12-01',
+        description: 'Black water-resistant Dell backpack containing notebooks and a blue pen set.',
+        hiddenDetail: 'Has a silver sticker on the inner zipper pocket.',
+        photos: [],
+        status: 'Active',
+        reporter: 'Maya Patel',
+        holding: 'CS Department Help Desk'
+      },
+      {
+        id: 2,
+        kind: 'found',
+        title: 'Blue Parker Pen Set',
+        college: 'Delhi University',
+        category: 'Stationery',
+        location: 'Main Library',
+        date: '2026-12-02',
+        description: 'Blue metal barrel Parker ballpoint pen set in a black velvet box.',
+        hiddenDetail: 'Engraved with initials M.P.',
+        photos: [],
+        status: 'Active',
+        reporter: 'Library Desk Staff',
+        holding: 'Main Library Desk'
+      },
+      {
+        id: 3,
+        kind: 'lost',
+        title: 'Scientific Calculator (Casio fx-991EX)',
+        college: 'GLA University, Mathura',
+        category: 'Electronics',
+        location: 'CS Block',
+        date: '2026-12-01',
+        description: 'Black Casio scientific calculator left in Lab 3 after B.Tech lecture.',
+        hiddenDetail: 'Name tag on back partially peeled.',
+        photos: [],
+        status: 'Active',
+        reporter: 'Aarav Sharma'
+      },
+      {
+        id: 4,
+        kind: 'found',
+        title: 'Student ID Card (Aarav Sharma)',
+        college: 'GLA University, Mathura',
+        category: 'Cards & ID',
+        location: 'Canteen',
+        date: '2026-12-03',
+        description: 'University ID card belonging to 2nd-year CS student.',
+        hiddenDetail: 'Bar code ending with 4821.',
+        photos: [],
+        status: 'Returned',
+        reporter: 'Canteen Desk'
+      },
+      {
+        id: 5,
+        kind: 'found',
+        title: 'Geometry Box & Metal Ruler',
+        college: 'IIT Delhi',
+        category: 'Stationery',
+        location: 'Main Library',
+        date: '2026-12-02',
+        description: 'Silver metal compass box with 30cm steel ruler.',
+        hiddenDetail: 'Contains yellow eraser with smiley face.',
+        photos: [],
+        status: 'Active',
+        reporter: 'Library Desk Staff',
+        holding: 'Main Library Desk'
+      }
+    ];
+
+    const seedClaims = [
+      {
+        id: 101,
+        itemId: 1,
+        itemTitle: 'Black Dell Laptop Bag',
+        college: 'GLA University, Mathura',
+        claimant: 'Aarav Sharma',
+        claimDate: '2026-12-02',
+        proofAnswer: 'It has a silver sticker inside the zipper pocket.',
+        status: 'Pending Verification',
+        staffNote: '',
+        pickupCode: ''
+      }
+    ];
+
+    const seedUsers = [
+      { id: 'USR-101', name: 'Aarav Sharma', email: 'aarav.sharma@gla.ac.in', college: 'GLA University, Mathura', role: 'student', status: 'Active' },
+      { id: 'USR-102', name: 'Maya Patel', email: 'maya.patel@du.ac.in', college: 'Delhi University', role: 'student', status: 'Active' },
+      { id: 'USR-103', name: 'Help-Desk Staff', email: 'staff.helpdesk@iitd.ac.in', college: 'IIT Delhi', role: 'staff', status: 'Active' },
+      { id: 'USR-104', name: 'Portal Admin', email: 'admin.lostfound@universal.edu', college: 'Universal Network', role: 'admin', status: 'Active' }
+    ];
+
+    const seedNotifications = [
+      { id: 1, message: 'Possible AI match found for your reported lost item "Scientific Calculator" (85% match)!', read: false },
+      { id: 2, message: 'Your claim for "Student ID Card" was marked Returned. Pickup complete.', read: true }
+    ];
+
+    // State Variables Persistent
+    let itemsData = loadStorage('items', seedItems);
+    let claimsData = loadStorage('claims', seedClaims);
+    let usersData = loadStorage('users', seedUsers);
+    let notificationsData = loadStorage('notifs', seedNotifications);
+    let auditLogs = loadStorage('audit', [
+      '[10:14:02] Aarav Sharma (GLA University) submitted report: Scientific Calculator',
+      '[11:05:18] Maya Patel (Delhi University) submitted report: Black Dell Laptop Bag',
+      '[11:22:45] Aarav Sharma submitted ownership claim for Black Dell Laptop Bag'
+    ]);
+
+    let currentUser = {
+      name: 'Aarav Sharma',
+      email: 'aarav.sharma@gla.ac.in',
+      college: 'GLA University, Mathura',
+      role: 'student'
+    };
+
+    let reportKind = 'lost';
+    let stationeryFilterActive = false;
+    let uploadedPhotosData = [];
+
+    // Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('rep-date').valueAsDate = new Date();
+      renderDashboard();
+      renderCatalogue();
+      renderMyClaims();
+      renderMyReports();
+      renderAIMatches();
+      renderStaffQueue();
+      renderNotifications();
+      renderAuditLogs();
+      renderAdminUsers();
+      renderAnalytics();
+    });
+
+    // Navigation Switcher with Role Guard Protection (Fix #7)
+    function navigateTo(paneId, arg) {
+      // Role protection check
+      if ((paneId === 'verification' && currentUser.role === 'student')) {
+        alert('Access Denied: Verification Queue requires Staff or Admin login.');
+        openAuthModal();
+        return;
+      }
+      if (paneId === 'admin' && currentUser.role !== 'admin') {
+        alert('Access Denied: Admin Console requires Administrator login.');
+        openAuthModal();
+        return;
+      }
+
+      document.querySelectorAll('.page-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+      document.getElementById(`pane-${paneId}`).classList.add('active');
+      const navBtn = document.getElementById(`nav-${paneId}`);
+      if (navBtn) navBtn.classList.add('active');
+
+      if (paneId === 'report' && arg) {
+        setReportKind(arg);
+      }
+      if (paneId === 'analytics') {
+        renderAnalytics();
+      }
+
+      // Close mobile sidebar if open
+      document.getElementById('app-sidebar').classList.remove('mobile-show');
+      window.scrollTo(0, 0);
+    }
+
+    function toggleMobileSidebar(e) {
+      e.stopPropagation();
+      document.getElementById('app-sidebar').classList.toggle('mobile-show');
+    }
+
+    // Role & Auth Switcher
+    function openAuthModal() {
+      document.getElementById('auth-modal').classList.add('open');
+    }
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.remove('open');
+    }
+    function switchAuthTab(tab) {
+      if (tab === 'login') {
+        document.getElementById('auth-tab-login').classList.add('active');
+        document.getElementById('auth-tab-register').classList.remove('active');
+        document.getElementById('auth-form-login').style.display = 'block';
+        document.getElementById('auth-form-register').style.display = 'none';
+      } else {
+        document.getElementById('auth-tab-register').classList.add('active');
+        document.getElementById('auth-tab-login').classList.remove('active');
+        document.getElementById('auth-form-register').style.display = 'block';
+        document.getElementById('auth-form-login').style.display = 'none';
+      }
+    }
+
+    function fillAuthDemo(role, email, college) {
+      document.getElementById('login-role').value = role;
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = 'password123';
+      currentUser.college = college || 'Universal Campus';
+    }
+
+    function handleLoginSubmit() {
+      const role = document.getElementById('login-role').value;
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-password').value;
+
+      if (!email || !email.includes('@')) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+      if (!pass) {
+        alert('Please enter your password.');
+        return;
+      }
+
+      let name = email.split('@')[0].replace('.', ' ');
+      name = name.charAt(0).toUpperCase() + name.slice(1);
+      const college = currentUser.college || 'Universal Campus';
+
+      switchRole(role, name, email, college);
+      closeAuthModal();
+      alert(`Signed in successfully as ${name} from ${college} (${role.toUpperCase()})`);
+    }
+
+    function handleRegisterSubmit() {
+      const name = document.getElementById('reg-name').value.trim();
+      const college = document.getElementById('reg-college').value.trim() || 'Universal Campus';
+      const email = document.getElementById('reg-email').value.trim();
+      const pass = document.getElementById('reg-password').value;
+
+      if (!name || !email || !email.includes('@') || pass.length < 6) {
+        alert('Please enter your name, valid email address, and password (min 6 chars).');
+        return;
+      }
+
+      const newUser = {
+        id: 'USR-' + Date.now().toString().slice(-4),
+        name,
+        email,
+        college,
+        role: 'student',
+        status: 'Active'
+      };
+      usersData.push(newUser);
+      saveStorage('users', usersData);
+
+      switchRole('student', name, email, college);
+      closeAuthModal();
+      alert(`Account created for ${name} (${college})! Signed in successfully.`);
+    }
+
+    function switchRole(role, name, email, college) {
+      currentUser = { 
+        role, 
+        name, 
+        email: email || `${name.toLowerCase().replace(' ', '.')}@gla.ac.in`,
+        college: college || 'GLA University, Mathura' 
+      };
+      document.getElementById('user-role-display').innerHTML = `<i class="fa-solid fa-graduation-cap"></i> ${name} (${currentUser.college})`;
+      addAuditLog(`User signed in: ${role} - ${name} (${currentUser.college})`);
+      renderDashboard();
+      renderMyClaims();
+      renderMyReports();
+      renderStaffQueue();
+      renderAdminUsers();
+    }
+
+    // Real Photo Upload Processing (Fix #5)
+    function handlePhotoUploadSelect(e) {
+      const files = e.target.files;
+      if (!files || files.length === 0) return;
+
+      uploadedPhotosData = [];
+      const previewBox = document.getElementById('photo-preview-box');
+      previewBox.innerHTML = '';
+
+      Array.from(files).slice(0, 3).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          const base64 = evt.target.result;
+          uploadedPhotosData.push(base64);
+
+          const img = document.createElement('img');
+          img.src = base64;
+          img.className = 'photo-preview-thumb';
+          previewBox.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('upload-status-text').innerHTML = `<span style="color: var(--brand-emerald);"><i class="fa-solid fa-circle-check"></i> ${files.length} Photo(s) Attached</span>`;
+    }
+
+    function simulatePhotoUpload() {
+      document.getElementById('photo-file-input').click();
+    }
+
+    // Dashboard Renderer
+    function renderDashboard() {
+      const lostCount = itemsData.filter(i => i.kind === 'lost' && i.status === 'Active').length;
+      const foundCount = itemsData.filter(i => i.kind === 'found' && i.status === 'Active').length;
+      const pendingCount = claimsData.filter(c => c.status === 'Pending Verification').length;
+      const returnedCount = itemsData.filter(i => i.status === 'Returned').length;
+
+      document.getElementById('stat-lost-count').innerText = lostCount;
+      document.getElementById('stat-found-count').innerText = foundCount;
+      document.getElementById('stat-pending-count').innerText = pendingCount;
+      document.getElementById('stat-returned-count').innerText = returnedCount;
+
+      const recentContainer = document.getElementById('recent-items-grid');
+      recentContainer.innerHTML = '';
+
+      itemsData.slice(0, 4).forEach(item => {
+        recentContainer.appendChild(createItemCardElement(item));
+      });
+    }
+
+    // Catalogue Renderer
+    function renderCatalogue() {
+      const search = document.getElementById('search-query').value.toLowerCase().trim();
+      const collegeFilter = document.getElementById('filter-college').value;
+      const typeFilter = document.getElementById('filter-type').value;
+      const catFilter = document.getElementById('filter-category').value;
+      const locFilter = document.getElementById('filter-location').value;
+
+      const catalogueGrid = document.getElementById('catalogue-grid');
+      catalogueGrid.innerHTML = '';
+
+      const filtered = itemsData.filter(item => {
+        const matchesSearch = item.title.toLowerCase().includes(search) || item.description.toLowerCase().includes(search) || item.location.toLowerCase().includes(search) || item.college.toLowerCase().includes(search);
+        const matchesCollege = collegeFilter === 'all' || item.college.includes(collegeFilter.split(',')[0]);
+        const matchesType = typeFilter === 'all' || item.kind === typeFilter;
+        const matchesCat = catFilter === 'all' || item.category === catFilter;
+        const matchesLoc = locFilter === 'all' || item.location === locFilter;
+        
+        let matchesStationery = true;
+        if (stationeryFilterActive) {
+          matchesStationery = (item.category === 'Stationery' && item.location.includes('Library'));
+        }
+
+        return matchesSearch && matchesCollege && matchesType && matchesCat && matchesLoc && matchesStationery;
+      });
+
+      if (filtered.length === 0) {
+        catalogueGrid.innerHTML = `
+          <div class="empty-box" style="grid-column: 1 / -1;">
+            <i class="fa-solid fa-folder-open"></i>
+            <p>No matching items found in the catalogue for the selected college or filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        catalogueGrid.appendChild(createItemCardElement(item));
+      });
+    }
+
+    function toggleStationeryFilter() {
+      stationeryFilterActive = !stationeryFilterActive;
+      const chip = document.getElementById('stationery-chip');
+      if (stationeryFilterActive) chip.classList.add('active');
+      else chip.classList.remove('active');
+      renderCatalogue();
+    }
+
+    let searchTimer;
+    function debounceSearch() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(renderCatalogue, 300);
+    }
+
+    // Item Card Component Generator
+    function createItemCardElement(item) {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+
+      let iconClass = 'fa-box';
+      if (item.category === 'Electronics') iconClass = 'fa-laptop';
+      else if (item.category === 'Stationery') iconClass = 'fa-pen';
+      else if (item.category === 'Cards & ID') iconClass = 'fa-id-card';
+      else if (item.category === 'Bags & Wallets') iconClass = 'fa-bag-shopping';
+
+      const statusBadgeClass = item.kind === 'lost' ? 'status-lost' : item.status === 'Returned' ? 'status-returned' : 'status-found';
+      const statusLabel = item.status === 'Returned' ? 'Returned' : item.kind.toUpperCase();
+
+      card.innerHTML = `
+        <div class="item-card-header">
+          <div class="item-icon-box"><i class="fa-solid ${iconClass}"></i></div>
+          <span class="status-badge ${statusBadgeClass}">${statusLabel}</span>
+        </div>
+        <div class="item-card-body">
+          <div style="margin-bottom: 4px;"><span class="college-tag"><i class="fa-solid fa-building-columns"></i> ${escapeHtml(item.college)}</span></div>
+          <div class="item-card-title">${escapeHtml(item.title)}</div>
+          <div class="item-meta">
+            <span><i class="fa-solid fa-location-dot"></i> ${escapeHtml(item.location)}</span>
+            <span><i class="fa-solid fa-calendar-day"></i> ${item.date}</span>
+          </div>
+          <div class="item-desc">${escapeHtml(item.description)}</div>
+          ${item.photos && item.photos.length > 0 ? `
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              ${item.photos.map(p => `<img src="${p}" style="width:40px; height:40px; border-radius:6px; object-fit:cover;">`).join('')}
+            </div>
+          ` : ''}
+        </div>
+        <div class="item-card-footer">
+          <span style="font-size: 11px; color: var(--muted);">By: ${escapeHtml(item.reporter)}</span>
+          <button class="btn btn-sm btn-primary" onclick="openItemModal(${item.id})">View Details</button>
+        </div>
+      `;
+      return card;
+    }
+
+    // Modal Details & Claiming
+    function openItemModal(id) {
+      const item = itemsData.find(i => i.id === id);
+      if (!item) return;
+
+      document.getElementById('modal-item-title').innerText = item.title;
+      
+      const body = document.getElementById('modal-item-body');
+      body.innerHTML = `
+        <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+          <span class="status-badge ${item.kind === 'lost' ? 'status-lost' : 'status-found'}">${item.kind.toUpperCase()}</span>
+          <span class="status-badge status-claimed">${item.category}</span>
+          <span class="college-tag" style="font-size: 12px; padding: 4px 8px;"><i class="fa-solid fa-building-columns"></i> ${escapeHtml(item.college)}</span>
+        </div>
+
+        <p><strong>Description:</strong> ${escapeHtml(item.description)}</p>
+        <p style="margin-top: 8px;"><strong>Location:</strong> ${escapeHtml(item.location)}</p>
+        <p style="margin-top: 4px;"><strong>Date:</strong> ${item.date}</p>
+        ${item.holding ? `<p style="margin-top: 4px;"><strong>Holding Point:</strong> ${escapeHtml(item.holding)}</p>` : ''}
+        
+        ${item.photos && item.photos.length > 0 ? `
+          <div style="margin-top: 12px;">
+            <strong>Attached Photos:</strong>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              ${item.photos.map(p => `<img src="${p}" style="width:90px; height:90px; border-radius:8px; object-fit:cover; border:1px solid var(--border);">`).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-title">Item Logged into System</div>
+            <div class="timeline-desc">Reported by ${escapeHtml(item.reporter)} at ${escapeHtml(item.college)} on ${item.date}</div>
+          </div>
+          ${item.status === 'Returned' ? `
+            <div class="timeline-item">
+              <div class="timeline-title">Item Returned & Closed</div>
+              <div class="timeline-desc">Handover verified by help-desk staff.</div>
+            </div>
+          ` : ''}
+        </div>
+
+        ${item.kind === 'found' && item.status === 'Active' ? `
+          <hr style="margin: 16px 0; border: none; border-top: 1px solid var(--border);">
+          <h4 style="font-size: 14px; font-weight: 700; color: var(--brand-navy); margin-bottom: 8px;">
+            <i class="fa-solid fa-hand-holding-hand"></i> Submit Ownership Claim
+          </h4>
+          <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">
+            To prevent false claims, answer the hidden verification prompt. Contact details are never exposed.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Proof of Ownership Answer *</label>
+            <textarea class="form-control" id="modal-claim-proof" rows="2" placeholder="Describe unique hidden markings, contents, or serial numbers..."></textarea>
+          </div>
+        ` : ''}
+      `;
+
+      const footer = document.getElementById('modal-item-footer');
+      if (item.kind === 'found' && item.status === 'Active') {
+        footer.innerHTML = `
+          <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+          <button class="btn btn-accent" onclick="submitClaimFromModal(${item.id})"><i class="fa-solid fa-check"></i> Submit Claim</button>
+        `;
+      } else {
+        footer.innerHTML = `<button class="btn btn-secondary" onclick="closeModal()">Close</button>`;
+      }
+
+      document.getElementById('item-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('item-modal').classList.remove('open');
+    }
+
+    function submitClaimFromModal(itemId) {
+      const proof = document.getElementById('modal-claim-proof').value.trim();
+      if (!proof) {
+        alert('Please provide a proof of ownership answer to submit a claim.');
+        return;
+      }
+
+      const item = itemsData.find(i => i.id === itemId);
+      const newClaim = {
+        id: Date.now(),
+        itemId: itemId,
+        itemTitle: item.title,
+        college: item.college,
+        claimant: currentUser.name,
+        claimDate: new Date().toISOString().split('T')[0],
+        proofAnswer: proof,
+        status: 'Pending Verification',
+        staffNote: '',
+        pickupCode: ''
+      };
+
+      claimsData.push(newClaim);
+      saveStorage('claims', claimsData);
+
+      addNotification(`Claim submitted for "${item.title}". Staff will review your proof.`);
+      addAuditLog(`${currentUser.name} (${currentUser.college}) submitted claim for ${item.title}`);
+      closeModal();
+      renderMyClaims();
+      renderDashboard();
+      renderStaffQueue();
+      alert('Claim submitted successfully! Track progress in "My Claims".');
+    }
+
+    // Report Submission Handler with LocalStorage Persistence
+    function setReportKind(kind) {
+      reportKind = kind;
+      const lostBtn = document.getElementById('report-btn-lost');
+      const foundBtn = document.getElementById('report-btn-found');
+      const holdingGroup = document.getElementById('holding-point-group');
+      const hiddenGroup = document.getElementById('hidden-detail-group');
+
+      if (kind === 'lost') {
+        lostBtn.className = 'btn btn-primary';
+        foundBtn.className = 'btn btn-secondary';
+        holdingGroup.style.display = 'none';
+        hiddenGroup.style.display = 'none';
+      } else {
+        lostBtn.className = 'btn btn-secondary';
+        foundBtn.className = 'btn btn-primary';
+        holdingGroup.style.display = 'block';
+        hiddenGroup.style.display = 'block';
+      }
+    }
+
+    function checkDuplicateReport() {
+      const title = document.getElementById('rep-title').value.toLowerCase();
+      const cat = document.getElementById('rep-category').value;
+      const loc = document.getElementById('rep-location').value;
+
+      const duplicate = itemsData.find(i => 
+        i.category === cat && i.location === loc && (title.length > 3 && i.title.toLowerCase().includes(title))
+      );
+
+      const dupAlert = document.getElementById('duplicate-warning');
+      if (duplicate) {
+        document.getElementById('dup-title').innerText = duplicate.title;
+        dupAlert.classList.add('show');
+      } else {
+        dupAlert.classList.remove('show');
+      }
+    }
+
+    function handleReportSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('rep-title').value.trim();
+      const college = document.getElementById('rep-college').value.trim() || currentUser.college;
+      const category = document.getElementById('rep-category').value;
+      const location = document.getElementById('rep-location').value;
+      const date = document.getElementById('rep-date').value;
+      const desc = document.getElementById('rep-desc').value.trim();
+      const hidden = document.getElementById('rep-hidden').value.trim();
+      const holding = document.getElementById('rep-holding').value.trim();
+
+      const newItem = {
+        id: Date.now(),
+        kind: reportKind,
+        title,
+        college,
+        category,
+        location,
+        date,
+        description: desc,
+        hiddenDetail: hidden || 'N/A',
+        photos: uploadedPhotosData.slice(),
+        status: 'Active',
+        reporter: currentUser.name,
+        holding: holding || 'Help Desk'
+      };
+
+      itemsData.unshift(newItem);
+      saveStorage('items', itemsData);
+
+      addNotification(`New ${reportKind} item reported at ${college}: "${title}". AI match engine executed.`);
+      addAuditLog(`${currentUser.name} (${college}) reported ${reportKind} item: ${title}`);
+
+      document.getElementById('report-form').reset();
+      document.getElementById('duplicate-warning').classList.remove('show');
+      uploadedPhotosData = [];
+      document.getElementById('photo-preview-box').innerHTML = '';
+      document.getElementById('upload-status-text').innerText = 'Click to choose photos from device...';
+      
+      renderDashboard();
+      renderCatalogue();
+      renderMyReports();
+      renderAIMatches();
+      renderAnalytics();
+      
+      alert(`Report submitted successfully for "${title}" at ${college}! Saved to persistent storage.`);
+      navigateTo('browse');
+    }
+
+    // Render My Claims Table
+    function renderMyClaims() {
+      const tbody = document.getElementById('my-claims-tbody');
+      tbody.innerHTML = '';
+
+      const userClaims = claimsData.filter(c => c.claimant === currentUser.name || currentUser.role !== 'student');
+      document.getElementById('my-claims-count').innerText = userClaims.length;
+
+      if (userClaims.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-box">No claims submitted yet.</td></tr>`;
+        return;
+      }
+
+      userClaims.forEach(claim => {
+        let badgeClass = 'status-pending';
+        if (claim.status === 'Approved') badgeClass = 'status-claimed';
+        else if (claim.status === 'Returned') badgeClass = 'status-returned';
+        else if (claim.status === 'Rejected') badgeClass = 'status-lost';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(claim.itemTitle)}</strong></td>
+          <td><span class="college-tag">${escapeHtml(claim.college || 'Universal')}</span></td>
+          <td>${claim.claimDate}</td>
+          <td>${escapeHtml(claim.proofAnswer)}</td>
+          <td><span class="status-badge ${badgeClass}">${claim.status}</span></td>
+          <td>
+            ${claim.pickupCode ? `<strong style="color: var(--brand-teal); font-family: var(--font-mono);">CODE: ${claim.pickupCode}</strong>` : claim.staffNote ? `<span style="font-size: 11px; color: var(--muted);">${escapeHtml(claim.staffNote)}</span>` : '-'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Render My Reports Table
+    function renderMyReports() {
+      const tbody = document.getElementById('my-reports-tbody');
+      tbody.innerHTML = '';
+
+      const myReports = itemsData.filter(i => i.reporter === currentUser.name || currentUser.role !== 'student');
+
+      if (myReports.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-box">No reported items found.</td></tr>`;
+        return;
+      }
+
+      myReports.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(item.title)}</strong></td>
+          <td><span class="college-tag">${escapeHtml(item.college)}</span></td>
+          <td><span class="status-badge ${item.kind === 'lost' ? 'status-lost' : 'status-found'}">${item.kind.toUpperCase()}</span></td>
+          <td>${item.date}</td>
+          <td>${escapeHtml(item.location)}</td>
+          <td><span class="status-badge status-claimed">${item.status}</span></td>
+          <td>
+            ${item.status === 'Active' ? `<button class="btn btn-sm btn-danger" onclick="closeReport(${item.id})">Close Report</button>` : 'Closed'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function closeReport(id) {
+      const item = itemsData.find(i => i.id === id);
+      if (item) {
+        item.status = 'Returned';
+        saveStorage('items', itemsData);
+        addAuditLog(`${currentUser.name} closed report: ${item.title}`);
+        renderDashboard();
+        renderCatalogue();
+        renderMyReports();
+      }
+    }
+
+    // AI Match Engine (Fix #6: Strict Date Proximity <= 3 days check)
+    function renderAIMatches() {
+      const container = document.getElementById('ai-matches-list');
+      container.innerHTML = '';
+
+      const lostItems = itemsData.filter(i => i.kind === 'lost');
+      const foundItems = itemsData.filter(i => i.kind === 'found');
+
+      let matches = [];
+
+      lostItems.forEach(lost => {
+        foundItems.forEach(found => {
+          let score = 0;
+          let reasons = [];
+
+          if (lost.category === found.category) { score += 35; reasons.push('Same Category (+35%)'); }
+          if (lost.location === found.location) { score += 25; reasons.push('Same Location (+25%)'); }
+
+          const wordsLost = lost.title.toLowerCase().split(' ');
+          const wordsFound = found.title.toLowerCase().split(' ');
+          const common = wordsLost.filter(w => w.length > 2 && wordsFound.includes(w));
+          if (common.length > 0) { score += 25; reasons.push(`Title Match: "${common.join(', ')}" (+25%)`); }
+
+          // Fix #6: Strict Date Proximity calculation (adds +15% ONLY IF <= 3 days apart)
+          if (lost.date && found.date) {
+            const d1 = new Date(lost.date);
+            const d2 = new Date(found.date);
+            const diffDays = Math.abs(d1 - d2) / (1000 * 60 * 60 * 24);
+            if (diffDays <= 3) {
+              score += 15;
+              reasons.push('Date Proximity <= 3 Days (+15%)');
+            }
+          }
+
+          if (score >= 50) {
+            matches.push({ lost, found, score, reasons });
+          }
+        });
+      });
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="empty-box"><p>No automatic rule-assisted AI matches currently detected.</p></div>`;
+        return;
+      }
+
+      matches.forEach(m => {
+        const div = document.createElement('div');
+        div.style.cssText = 'border: 1px solid var(--border); padding: 14px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; background: var(--surface);';
+        div.innerHTML = `
+          <div>
+            <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;">
+              <strong style="color: var(--brand-navy);">${m.lost.title}</strong>
+              <i class="fa-solid fa-arrows-rotate" style="color: var(--brand-teal);"></i>
+              <strong style="color: var(--brand-teal);">${m.found.title}</strong>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              ${m.reasons.map(r => `<span class="match-tag">${r}</span>`).join('')}
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 20px; font-weight: 800; color: var(--brand-teal);">${m.score}% MATCH</div>
+            <button class="btn btn-sm btn-accent" style="margin-top: 4px;" onclick="openItemModal(${m.found.id})">Review Found Item</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Dynamic Analytics Calculator (Fix #2 in UI improvements)
+    function renderAnalytics() {
+      const categoryCounts = {};
+      const locationCounts = {};
+      let total = itemsData.length;
+
+      itemsData.forEach(item => {
+        categoryCounts[item.category] = (categoryCounts[item.category] || 0) + 1;
+        locationCounts[item.location] = (locationCounts[item.location] || 0) + 1;
+      });
+
+      // Render Bar Chart
+      const chartBox = document.getElementById('dynamic-category-chart');
+      if (chartBox) {
+        chartBox.innerHTML = '';
+        Object.keys(categoryCounts).forEach(cat => {
+          const count = categoryCounts[cat];
+          const pct = Math.round((count / total) * 100);
+
+          const wrap = document.createElement('div');
+          wrap.className = 'chart-bar-wrap';
+          wrap.innerHTML = `
+            <div class="chart-bar" style="height: ${Math.max(20, pct * 2)}%;" title="${count} items (${pct}%)"></div>
+            <div class="chart-label">${cat}</div>
+          `;
+          chartBox.appendChild(wrap);
+        });
+      }
+
+      // Render Hotspots
+      const hotspotBox = document.getElementById('dynamic-hotspots-container');
+      if (hotspotBox) {
+        hotspotBox.innerHTML = '';
+        Object.keys(locationCounts).slice(0, 3).forEach(loc => {
+          const count = locationCounts[loc];
+          const pct = Math.round((count / total) * 100);
+
+          const div = document.createElement('div');
+          div.innerHTML = `
+            <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px;">
+              <span>${loc}</span>
+              <span style="color: var(--brand-teal);">${pct}% (${count} items)</span>
+            </div>
+            <div style="background: var(--surface-subtle); height: 8px; border-radius: 4px;">
+              <div style="width: ${pct}%; background: var(--brand-teal); height: 100%; border-radius: 4px;"></div>
+            </div>
+          `;
+          hotspotBox.appendChild(div);
+        });
+      }
+    }
+
+    // Staff Verification Queue Renderer
+    function renderStaffQueue() {
+      const tbody = document.getElementById('staff-queue-tbody');
+      tbody.innerHTML = '';
+
+      const pendingClaims = claimsData.filter(c => c.status === 'Pending Verification');
+      document.getElementById('pending-queue-count').innerText = pendingClaims.length;
+
+      if (pendingClaims.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-box">No pending verification claims in queue.</td></tr>`;
+        return;
+      }
+
+      pendingClaims.forEach(claim => {
+        const item = itemsData.find(i => i.id === claim.itemId);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(claim.itemTitle)}</strong><br><span class="college-tag">${escapeHtml(claim.college || 'Universal')}</span></td>
+          <td>${escapeHtml(claim.claimant)}</td>
+          <td><em style="color: var(--brand-teal);">${escapeHtml(item ? item.hiddenDetail : 'N/A')}</em></td>
+          <td>${escapeHtml(claim.proofAnswer)}</td>
+          <td>
+            <button class="btn btn-sm btn-primary" onclick="approveStaffClaim(${claim.id})"><i class="fa-solid fa-check"></i> Approve</button>
+            <button class="btn btn-sm btn-danger" onclick="rejectStaffClaim(${claim.id})"><i class="fa-solid fa-xmark"></i> Reject</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function approveStaffClaim(claimId) {
+      const claim = claimsData.find(c => c.id === claimId);
+      if (claim) {
+        const code = Math.floor(100000 + Math.random() * 900000).toString();
+        claim.status = 'Approved';
+        claim.pickupCode = code;
+        claim.staffNote = `Approved by Help-Desk. Pickup Code: ${code}`;
+        
+        const item = itemsData.find(i => i.id === claim.itemId);
+        if (item) item.status = 'Pending Pickup';
+
+        saveStorage('claims', claimsData);
+        saveStorage('items', itemsData);
+
+        addNotification(`Your claim for "${claim.itemTitle}" was APPROVED! Pickup code: ${code}`);
+        addAuditLog(`Help-Desk Staff APPROVED claim #${claimId} for ${claim.itemTitle}`);
+        
+        renderStaffQueue();
+        renderMyClaims();
+        renderDashboard();
+        alert(`Claim Approved! Handover code generated: ${code}`);
+      }
+    }
+
+    function rejectStaffClaim(claimId) {
+      const note = prompt('Enter rejection reason note for claimant:');
+      if (note === null) return;
+
+      const claim = claimsData.find(c => c.id === claimId);
+      if (claim) {
+        claim.status = 'Rejected';
+        claim.staffNote = note || 'Proof answer did not match hidden detail.';
+        saveStorage('claims', claimsData);
+
+        addNotification(`Your claim for "${claim.itemTitle}" was rejected: ${claim.staffNote}`);
+        addAuditLog(`Help-Desk Staff REJECTED claim #${claimId}`);
+
+        renderStaffQueue();
+        renderMyClaims();
+      }
+    }
+
+    function verifyHandoverCode() {
+      const code = document.getElementById('handover-code-input').value.trim();
+      if (!code) return;
+
+      const claim = claimsData.find(c => c.pickupCode === code);
+      if (claim) {
+        claim.status = 'Returned';
+        const item = itemsData.find(i => i.id === claim.itemId);
+        if (item) item.status = 'Returned';
+
+        saveStorage('claims', claimsData);
+        saveStorage('items', itemsData);
+
+        addNotification(`Handover verified! "${claim.itemTitle}" returned to ${claim.claimant}.`);
+        addAuditLog(`Help-Desk Staff completed handover for ${claim.itemTitle} via code ${code}`);
+
+        document.getElementById('handover-code-input').value = '';
+        renderStaffQueue();
+        renderMyClaims();
+        renderDashboard();
+        openReceiptModal(claim);
+      } else {
+        alert('Invalid or expired Pickup Code.');
+      }
+    }
+
+    function openReceiptModal(claim) {
+      const body = document.getElementById('receipt-modal-body');
+      body.innerHTML = `
+        <div style="text-align: center; border-bottom: 1px dashed var(--border); padding-bottom: 12px; margin-bottom: 12px;">
+          <h2 style="font-size: 18px; color: var(--brand-navy);">Universal Campus Lost & Found</h2>
+          <p style="font-size: 12px; color: var(--muted);">Official Handover Verification Receipt</p>
+        </div>
+        <p><strong>Item Name:</strong> ${escapeHtml(claim.itemTitle)}</p>
+        <p><strong>College/Campus:</strong> ${escapeHtml(claim.college || 'Universal Campus')}</p>
+        <p><strong>Claimant Name:</strong> ${escapeHtml(claim.claimant)}</p>
+        <p><strong>Verification Pickup Code:</strong> <span style="font-family: var(--font-mono); color: var(--brand-teal); font-weight: 700;">${claim.pickupCode}</span></p>
+        <p><strong>Handover Timestamp:</strong> ${new Date().toLocaleString()}</p>
+        <p><strong>Staff Approval Status:</strong> <span class="status-badge status-returned">Handover Complete</span></p>
+      `;
+      document.getElementById('receipt-modal').classList.add('open');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receipt-modal').classList.remove('open');
+    }
+
+    // Admin Users Table Renderer
+    function renderAdminUsers() {
+      const tbody = document.getElementById('admin-users-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      usersData.forEach(u => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${u.id}</td>
+          <td><strong>${escapeHtml(u.name)}</strong></td>
+          <td>${escapeHtml(u.email)}</td>
+          <td><span class="college-tag">${escapeHtml(u.college)}</span></td>
+          <td>${escapeHtml(u.role)}</td>
+          <td><span class="status-badge status-claimed">${u.status}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Interactive Java Tutor Session (Fix #2 in UI improvements)
+    function sendJavaTutorMessage() {
+      const input = document.getElementById('java-chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const chatBox = document.getElementById('java-tutor-chat-box');
+      
+      const userMsg = document.createElement('div');
+      userMsg.className = 'chat-msg user';
+      userMsg.innerHTML = `<strong>You:</strong> ${escapeHtml(val)}`;
+      chatBox.appendChild(userMsg);
+      input.value = '';
+
+      setTimeout(() => {
+        const agentMsg = document.createElement('div');
+        agentMsg.className = 'chat-msg agent';
+        if (val === '0' || val.includes('[0]')) {
+          agentMsg.innerHTML = `<strong>Java Tutor AI:</strong> 🎉 <strong>Correct!</strong> Java arrays start counting at index <code>0</code>. Next exercise: How many elements are in <code>int[] arr = new int[5];</code>?`;
+        } else {
+          agentMsg.innerHTML = `<strong>Java Tutor AI:</strong> ❌ Index counting starts from 0 in Java! So <code>10</code> is at index <code>0</code>. Try again!`;
+        }
+        chatBox.appendChild(agentMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 600);
+    }
+
+    // Interactive AI Interview Coach Session (Fix #2 in UI improvements)
+    function sendInterviewCoachMessage() {
+      const input = document.getElementById('coach-chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const chatBox = document.getElementById('interview-coach-chat-box');
+      
+      const userMsg = document.createElement('div');
+      userMsg.className = 'chat-msg user';
+      userMsg.innerHTML = `<strong>Candidate:</strong> ${escapeHtml(val)}`;
+      chatBox.appendChild(userMsg);
+      input.value = '';
+
+      setTimeout(() => {
+        const score = val.length > 40 ? 4.5 : 3.0;
+        const agentMsg = document.createElement('div');
+        agentMsg.className = 'chat-msg agent';
+        agentMsg.innerHTML = `<strong>Interview Coach AI:</strong><br>
+        📊 <strong>Evaluation Score: ${score}/5.0</strong><br>
+        • Relevance: 5/5 | Accuracy: 4/5 | Clarity: 4.5/5 | Completeness: ${val.length > 40 ? '4.5/5' : '3/5'}<br>
+        Good answer! Next: How do you optimize latency in full-stack vector search?`;
+        chatBox.appendChild(agentMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 800);
+    }
+
+    // Notifications & Audit Log Helper
+    function addNotification(msg) {
+      notificationsData.unshift({ id: Date.now(), message: msg, read: false });
+      saveStorage('notifs', notificationsData);
+      document.getElementById('notif-dot').classList.add('active');
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const list = document.getElementById('notif-list');
+      list.innerHTML = '';
+      notificationsData.forEach(n => {
+        const div = document.createElement('div');
+        div.className = `notif-item ${n.read ? '' : 'unread'}`;
+        div.innerText = n.message;
+        list.appendChild(div);
+      });
+    }
+
+    function toggleNotifications() {
+      const dropdown = document.getElementById('notif-dropdown');
+      dropdown.classList.toggle('show');
+    }
+
+    function markAllNotifsRead() {
+      notificationsData.forEach(n => n.read = true);
+      saveStorage('notifs', notificationsData);
+      document.getElementById('notif-dot').classList.remove('active');
+      renderNotifications();
+    }
+
+    function addAuditLog(text) {
+      const time = new Date().toLocaleTimeString();
+      auditLogs.unshift(`[${time}] ${text}`);
+      saveStorage('audit', auditLogs);
+      renderAuditLogs();
+    }
+
+    function renderAuditLogs() {
+      const container = document.getElementById('audit-log-container');
+      if (container) {
+        container.innerHTML = auditLogs.map(l => `<div>${escapeHtml(l)}</div>`).join('');
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
